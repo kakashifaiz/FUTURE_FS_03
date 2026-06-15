@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luna & Leaf | Fine Dining & Reservations</title>
+    <meta
+      name="description"
+      content="Order your favorite dishes online and reserve a table at Luna & Leaf, a modern neighborhood restaurant."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-loader" id="pageLoader">
+      <div class="loader-ring"></div>
+    </div>
+
+    <header class="hero">
+      <nav class="nav container">
+        <a class="brand" href="#home">Luna & Leaf</a>
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#menu">Order</a>
+          <a href="#reserve">Reserve</a>
+        </div>
+      </nav>
+
+      <div class="hero-content container" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow">Seasonal dining • Online ordering</p>
+          <h1>Modern comfort food, expertly plated and ready to enjoy.</h1>
+          <p class="hero-text">
+            Browse our chef-curated menu, build your order, and reserve a table for the evening in just a few simple steps.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#menu">Browse Menu</a>
+            <a class="btn btn-secondary" href="#reserve">Book a Table</a>
+          </div>
+          <ul class="hero-highlights">
+            <li>Fresh local ingredients</li>
+            <li>Fast online ordering</li>
+            <li>Luxury table reservations</li>
+          </ul>
+        </div>
+        <div class="hero-card">
+          <div class="card-glow"></div>
+          <h3>Chef’s Pick</h3>
+          <p>Wild mushroom risotto with truffle oil and herb gremolata.</p>
+          <span>Crafted fresh each evening</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section intro-section" id="about">
+        <div class="container intro-grid">
+          <div>
+            <p class="eyebrow">About Us</p>
+            <h2>Thoughtful hospitality for every kind of gathering.</h2>
+            <p>
+              Luna & Leaf blends refined flavors with relaxed service, making it a favorite for weeknight dinners, family celebrations, and intimate date nights. Our team is ready to welcome you whether you are ordering online or arriving for dinner.
+            </p>
+            <div class="trust-row">
+              <span>⭐ 4.9/5 guest rating</span>
+              <span>🍽️ Lunch & dinner service</span>
+              <span>🪑 Private dining available</span>
+            </div>
+          </div>
+          <div class="feature-list">
+            <article>
+              <h3>Seasonal Menu</h3>
+              <p>Every dish is built around premium ingredients and balanced, comforting flavors.</p>
+            </article>
+            <article>
+              <h3>Fast Pickup</h3>
+              <p>Reserve your order ahead and enjoy a smooth, easy pickup experience.</p>
+            </article>
+            <article>
+              <h3>Luxury Reservations</h3>
+              <p>Book a table with live availability, preferred time slots, and instant confirmation.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section menu-section" id="menu">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Interactive Menu</p>
+            <h2>Choose your favorites and build your order.</h2>
+          </div>
+          <div class="menu-controls">
+            <div class="control-group">
+              <label for="searchDishes">Search dishes</label>
+              <input id="searchDishes" type="search" placeholder="Search by name" />
+            </div>
+            <div class="control-group">
+              <label for="filterCategory">Category</label>
+              <select id="filterCategory">
+                <option value="all">All Dishes</option>
+                <option value="Starters">Starters</option>
+                <option value="Mains">Mains</option>
+                <option value="Desserts">Desserts</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="sortDishes">Sort by</label>
+              <select id="sortDishes">
+                <option value="popular">Popularity</option>
+                <option value="price-low">Price Low to High</option>
+                <option value="price-high">Price High to Low</option>
+              </select>
+            </div>
+          </div>
+          <div class="menu-grid" id="menuGrid"></div>
+        </div>
+      </section>
+
+      <section class="section reserve-section" id="reserve">
+        <div class="container reserve-grid">
+          <div>
+            <p class="eyebrow">Book a Table</p>
+            <h2>Reserve your preferred time in minutes.</h2>
+            <p>
+              Select a date, pick an available time, and receive confirmation instantly. We offer flexible time slots for lunch, dinner, and special occasions.
+            </p>
+            <ul class="contact-list">
+              <li>📍 218 Oak Street, Downtown</li>
+              <li>📞 (555) 012-3456</li>
+              <li>✉️ hello@lunaandleaf.com</li>
+            </ul>
+          </div>
+          <form class="reservation-form" id="reservationForm">
+            <label>
+              Full Name
+              <input type="text" id="guestName" placeholder="Your full name" required />
+            </label>
+            <label>
+              Email Address
+              <input type="email" id="guestEmail" placeholder="you@example.com" required />
+            </label>
+            <label>
+              Phone Number
+              <input type="tel" id="guestPhone" placeholder="(555) 123-4567" required />
+            </label>
+            <label>
+              Date
+              <input type="date" id="reservationDate" required />
+            </label>
+            <label>
+              Time Slot
+              <select id="reservationTime" required></select>
+            </label>
+            <label>
+              Number of Guests
+              <input type="number" id="guestCount" min="1" max="12" value="2" required />
+            </label>
+            <label>
+              Special Requests
+              <textarea id="reservationNotes" rows="4" placeholder="Any dietary needs or celebration notes?"></textarea>
+            </label>
+            <button class="btn btn-primary" type="submit">Confirm Reservation</button>
+            <div class="availability-note" id="availabilityNote">Select a date to view time availability.</div>
+            <div class="availability-list" id="availabilityList"></div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <button class="cart-trigger" id="cartToggle" aria-label="Open cart">
+      <span>🛒</span>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+
+    <div class="cart-backdrop" id="cartBackdrop"></div>
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+      <div class="cart-header">
+        <h3>Your Order</h3>
+        <button class="close-cart" id="closeCart">×</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-summary">
+        <div class="summary-row"><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
+        <div class="summary-row"><span>Tax</span><strong id="cartTax">$0.00</strong></div>
+        <div class="summary-row total"><span>Grand Total</span><strong id="cartTotal">$0.00</strong></div>
+        <button class="btn btn-primary full" id="checkoutBtn">Checkout</button>
+        <button class="btn btn-secondary full" id="paymentBtn">Pay Online</button>
+      </div>
+    </aside>
+
+    <div class="modal-backdrop" id="dishModal" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" id="closeModal">×</button>
+        <img id="modalImage" src="" alt="" />
+        <div class="modal-content">
+          <div class="modal-title-row">
+            <div>
+              <p class="eyebrow">Dish Details</p>
+              <h3 id="modalTitle"></h3>
+            </div>
+            <button class="favorite-btn modal-favorite" id="modalFavorite">♡</button>
+          </div>
+          <p class="modal-price" id="modalPrice"></p>
+          <p id="modalDescription"></p>
+          <div class="modal-meta-grid">
+            <div>
+              <span>Ingredients</span>
+              <p id="modalIngredients"></p>
+            </div>
+            <div>
+              <span>Preparation Time</span>
+              <p id="modalPrep"></p>
+            </div>
+          </div>
+          <div class="modal-rating-row">
+            <span id="modalRating"></span>
+            <span class="review-pill" id="modalReviews"></span>
+          </div>
+          <div class="quantity-row">
+            <button class="qty-btn" data-action="decrease">−</button>
+            <span class="quantity" id="modalQuantity">1</span>
+            <button class="qty-btn" data-action="increase">+</button>
+          </div>
+          <button class="btn btn-primary full" id="addToCartBtn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <footer class="footer">
+      <div class="container footer-content">
+        <p>© <span id="year"></span> Luna & Leaf. Crafted for unforgettable gatherings.</p>
+        <div class="footer-links">
+          <a href="#home">Top</a>
+          <a href="#menu">Menu</a>
+          <a href="#reserve">Reserve</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
